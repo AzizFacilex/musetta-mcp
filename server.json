@@ -1,0 +1,38 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.AzizFacilex/musetta",
+  "description": "Run your ComfyUI and Musetta Studio from Claude, Cursor or any MCP app.",
+  "repository": {
+    "url": "https://github.com/AzizFacilex/musetta-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "musetta-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MUSETTA_MCP_KEY",
+          "description": "Per-app key from Musetta Studio, Account, AI apps",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "MUSETTA_DATA_DIR",
+          "description": "The studio's data folder (the bridge reads the current port there)",
+          "isRequired": false
+        },
+        {
+          "name": "MUSETTA_MCP_URL",
+          "description": "Endpoint override, http://127.0.0.1:<port>/api/mcp",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}
