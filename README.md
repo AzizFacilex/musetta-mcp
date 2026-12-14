@@ -9,8 +9,8 @@ node, run it on your GPU and compare the renders.
 
 ▶ Watch it fix a real Civitai workflow: https://musetta.ai/mcp
 
-> This repository documents the MCP server and holds its listing metadata. The server itself runs inside the
-> Musetta Studio desktop app (macOS, Windows, Linux). It needs the app running and a per-app key.
+> This repository holds the stdio bridge, the documentation and the listing metadata. The server itself runs inside
+> the Musetta Studio desktop app (macOS, Windows, Linux). It needs the app running and a per-app key.
 > **7-day free trial, no card:** https://musetta.ai/download
 
 ## What Claude can do with it
@@ -67,6 +67,23 @@ claude mcp add --transport http musetta http://127.0.0.1:3000/api/mcp --header "
 starts a small bridge that ships with the app, so no Node install is needed.
 
 Any other MCP client: Streamable HTTP at `http://127.0.0.1:<port>/api/mcp` with `Authorization: Bearer <key>`.
+
+**Stdio clients (run from this repository):** `musetta-mcp.mjs` is the same bridge the app ships. It has no
+dependencies (Node 18+), sends only MCP protocol to stdout, and finds the studio through its data folder, since the
+desktop app picks its port at launch.
+
+```json
+{
+  "mcpServers": {
+    "musetta": {
+      "command": "npx",
+      "args": ["-y", "github:AzizFacilex/musetta-mcp"],
+      "env": { "MUSETTA_MCP_KEY": "<your key>", "MUSETTA_DATA_DIR": "<the studio's data folder>" }
+    }
+  }
+}
+```
+`MUSETTA_MCP_URL` overrides the endpoint when you know it.
 
 ## Links
 
